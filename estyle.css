@@ -1,0 +1,151 @@
+/* 1. Configuración Base (Unidades Relativas) */
+* {
+    margin: 0; /* Elimina márgenes por defecto del navegador */
+    padding: 0; /* Elimina rellenos por defecto */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* VARIABLES: Facilitan cambiar colores o espacios en todo el sitio desde un solo lugar */
+:root {
+    --azul-primario: #0056b3;
+    --azul-oscuro: #003d7a;
+    --blanco: #ffffff;
+    --espaciado-suave: 5%;
+}
+
+/* 2. Barra de Navegación*/
+.navbar {
+    display: flex; /* alinea el logo con el texto*/ 
+    justify-content: space-between; /* Separa los elementos a los extremos */
+    align-items: center; /* Los centra verticalmente */
+    padding: 1rem var(--espaciado-suave); /* Uso de variables para "dar aire" */
+    background: var(--blanco);
+    border-bottom: 1px solid #eee;/*linea de bajo*/
+}
+
+.logo img {
+    max-width: 120px; /*tamaño imagen*/
+   
+}
+
+.nav-links {
+    display: flex;  /*alinea los links horizontalmente*/
+    list-style: none; /* Elimina los puntos de la lista */
+    gap: 20px; /* Espacio entre los enlaces */
+}
+
+.nav-links a {
+    text-decoration: none; /* Elimina el subrayado */
+    color: var(--azul-oscuro); /* Color del texto */
+    font-weight: 600; /* Negrita */
+}
+
+.btn-contacto {
+    background-color: var(--azul-primario); 
+    color: white;
+    padding: 10px 20px; /* Relleno del botón */
+    border-radius: 5px;
+    text-decoration: none;/* Elimina el subrayado */
+}
+
+.hamburger {
+    display: none; /* Oculto en PC */
+    flex-direction: column; /* Apila las líneas verticalmente */
+    gap: 5px; /* Espacio entre las líneas */
+    cursor: pointer;  /* Cambia el cursor al pasar sobre el botón */  
+}
+
+.hamburger span {
+    width: 25px; /* Ancho de las líneas del menú hamburguesa */
+    height: 3px; /* Grosor de las líneas */
+    background: var(--azul-oscuro);
+}
+
+/* seccion pc */
+.hero {
+    display: flex; /* Crea un contenedor flexible para alinear el texto y la imagen */
+    align-items: center; /* Centra verticalmente el contenido */
+    min-height: 80vh; /* Ocupa al menos el 80% de la altura de la pantalla */
+    padding: 2rem var(--espaciado-suave);   
+    gap: 40px;/* Espacio entre el texto y la imagen */
+}
+
+.hero-content {
+    flex: 1; /* El texto ocupa el mismo espacio que la imagen */
+}
+
+.hero-content h1 {
+    font-size: 3rem; /* Tamaño grande para el título */
+    color: var(--azul-oscuro); /* Color del título */
+    margin-bottom: 1rem; /* Espacio debajo del título */
+}
+
+.hero-image {
+    flex: 1; /* La imagen ocupa el mismo espacio que el texto */
+    text-align: center; /* Centra la imagen horizontalmente */
+}
+
+.hero-image img {
+    border-radius: 15px;
+}
+
+
+ .btn-main {
+        width: 20%; /* Botón ocupa casi todo el ancho */
+        padding: 15px; /*espacio entre mensaje y borde*/
+        background: var(--azul-primario);
+        color: white;
+        border: none; /* Elimina el borde del botón */
+        border-radius: 8px;
+        font-size: 1.1rem;  /* Tamaño del texto del botón*/
+    }
+
+/* 4. Media Queries (Móvil: max-width 768px) */
+@media (max-width: 768px) {
+    
+    /* Cambio a Menú Hamburguesa */
+    .nav-links {
+        display: none; /* Desaparece el menú de texto */
+    }
+
+    .hamburger {
+        display: flex; /* Aparece el botón hamburguesa */
+    }
+
+    /* Ajuste de Logo y Botón (Más espacio) */
+    .navbar {
+        padding: 1.5rem 8%; /* Más aire a los bordes según tu propuesta */
+    }
+
+    /* Layout Vertical */
+    .hero {
+        flex-direction: column; /* Apila el texto y la imagen verticalmente */
+        text-align: center;
+        padding: 2rem 8%; /* Evita que el texto toque los bordes */
+    }
+
+    /* Reordenamiento: Imagen al final */
+    .hero-content {
+        order: 1;
+    }
+
+    .hero-image {
+        order: 2; /* La imagen se muestra después del texto */
+     
+        margin-top: 2rem; /*espcaio*/
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .btn-main {
+        width: 100%; /* Botón ocupa casi todo el ancho */
+        padding: 15px;
+        background: var(--azul-primario);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 1.1rem;
+    }
+}
